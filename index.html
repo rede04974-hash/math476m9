@@ -138,7 +138,6 @@ a[data-a]{color:var(--p);font-weight:600;cursor:pointer}
 .sw.on{background:var(--p)}.sw.on::after{left:23px}
 .pre{width:48px;height:48px;border-radius:14px;flex:none}
 .lock{opacity:.45}
-.wk{display:flex;justify-content:space-between}.wk div{text-align:center;font-size:11px;color:var(--t2)}.wk i{display:block;width:28px;height:28px;border-radius:50%;background:var(--line);margin:0 auto 4px}.wk i.on{background:var(--ok)}
 #modal{position:absolute;inset:0;background:rgba(20,22,40,.5);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
 #modal.show{display:flex}.mbox{background:var(--card);border-radius:24px;padding:22px;width:100%;max-height:80%;overflow:auto;animation:pop .25s}
 .mbox h2{margin-bottom:8px}.mbox p{color:var(--t2);font-size:14px;line-height:1.5}
@@ -185,8 +184,9 @@ h1{font-size:clamp(24px,1.2vw + 18px,32px)}
 .grid2{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.mbox .grid2{grid-template-columns:1fr 1fr}
 .shopg{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .acts,.opts{gap:12px}
-.home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;align-items:start;grid-template-areas:"top top" "hero daily" "modes week" "stats recent" "ad ad" "ad2 ad2"}
-.s-top{grid-area:top}.s-hero{grid-area:hero}.s-daily{grid-area:daily}.s-modes{grid-area:modes}.s-stats{grid-area:stats}.s-week{grid-area:week}.s-recent{grid-area:recent}.s-ad{grid-area:ad}.s-ad2{grid-area:ad2}
+.home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;align-items:start;grid-template-areas:"top top" "hero daily" "modes stats" "recent recent"}
+.home.nodaily{grid-template-areas:"top top" "hero hero" "modes stats" "recent recent"}
+.s-top{grid-area:top}.s-hero{grid-area:hero}.s-daily{grid-area:daily}.s-modes{grid-area:modes}.s-stats{grid-area:stats}.s-recent{grid-area:recent}
 .s-hero,.s-daily{display:flex;align-self:stretch}.s-hero>.hero,.s-daily>.card{flex:1;margin:0}
 .s-daily>.card{display:flex;align-items:center}.s-daily>.card>.row{width:100%}
 .home h3{margin-top:0}.s-top .top{margin-bottom:0}.home section>.card:last-child{margin-bottom:0}
@@ -201,29 +201,22 @@ h1{font-size:clamp(24px,1.2vw + 18px,32px)}
 #nav button.on{background:color-mix(in srgb,var(--p) 14%,transparent)}
 #nav button.on::before{top:12px;bottom:12px;left:-14px;width:4px;height:auto;border-radius:0 4px 4px 0}
 }
-@media(min-width:1280px){.s-stats .grid2{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:1600px){#view[data-v=home] .page{max-width:1280px}#view[data-v=shop] .page{max-width:1100px}}
-/* ===== Ads (isolated layer; only touches .adslot / .adlink) ===== */
-.page{position:relative}
-.adslot{display:block;position:relative;max-width:100%;margin:14px auto;text-align:center;overflow:hidden;min-height:50px}
-.adslot[data-ad=rect]{min-height:250px}
-.adslot[data-ad=native]{min-height:0}
-.adslot::before{content:"Advertisement";display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--t2);margin-bottom:4px}
-.adslot.pend{min-height:0;margin-block:0}.adslot.pend::before{display:none}
-.adslot[hidden]{display:none}
-.adbox{margin:0 auto;overflow:hidden;max-width:100%}
-.adslot iframe{border:0;display:block;max-width:none;background:transparent}
-.adslot[data-ad=native] iframe{width:100%;max-width:100%}
-.adslot[data-ad=side]{display:none;position:absolute;left:calc(100% + 20px);top:0;width:160px;margin:0;min-height:0}
-.adslot[data-ad=side].on{display:block}
-.adlink{display:block;text-decoration:none;color:var(--tx);text-align:center;margin-top:12px}
-.adlink small{display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--t2);margin-bottom:2px}
-@media(max-width:480px){.adslot:not([data-ad=side]){margin-inline:calc(var(--gx)*-1);max-width:none}}
+/* ===== Responsive banner ad (one size per device class; container is persistent, outside #view) ===== */
+#main{display:contents}
+#adbar{flex:none;display:flex;justify-content:center;align-items:center;max-width:100%;overflow:hidden;background:var(--card);border-top:1px solid var(--line);padding:4px 0;--aw:320px;--ah:50px}
+#adbar[hidden]{display:none}
+#adbar[data-cat=tablet]{--aw:468px;--ah:60px}
+#adbar[data-cat=desktop]{--aw:728px;--ah:90px}
+#adslot{flex:none;width:min(var(--aw),100%);height:var(--ah);overflow:hidden;display:flex;justify-content:center;align-items:center}
+#adslot iframe{max-width:100%;border:0;display:block}
+@media(max-width:599px){#adbar{order:2;padding-bottom:calc(4px + env(safe-area-inset-bottom))}#nav{padding-bottom:6px}}
+@media(min-width:1024px){#main{display:flex;flex-direction:column;flex:1;min-width:0;min-height:0}#adbar{order:-1;border-top:0;border-bottom:1px solid var(--line);padding:8px 0}#view{min-height:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body data-theme="default" data-dark="false">
-<div id="app"><div id="toast"></div><div id="view"><noscript><div class="page c" style="padding:24px 8px"><h1>Math476m9</h1><p class="t2">Math476m9 is a fun math challenge and brain training game. Please enable JavaScript to play.</p></div></noscript></div>
+<div id="app"><div id="toast"></div><div id="main"><div id="view"><noscript><div class="page c" style="padding:24px 8px"><h1>Math476m9</h1><p class="t2">Math476m9 is a fun math challenge and brain training game. Please enable JavaScript to play.</p></div></noscript></div><aside id="adbar" aria-label="Advertisement" hidden><div id="adslot"></div></aside></div>
 <nav id="nav" aria-label="Main navigation" style="display:none"></nav><div id="modal"></div></div>
 <script type="module">
 import { auth } from './firebase.js';
@@ -241,6 +234,7 @@ const tb=h=>h.replace(/<button(?![^>]*\btype=)/g,'<button type="button"');
 /* IMPORTANT: LocalStorage keys keep the original "moon_math_data_" and "mm_" prefixes
    to preserve compatibility with existing users' saved data. Do NOT rename these. */
 const getStorageKey=uid=>`moon_math_data_${uid}`;
+const DAILY_HIDE_MS=24*60*60*1000;
 const getDefaultUserData=()=>({
   version:1,
   id:'', username:'', email:'',
@@ -251,6 +245,7 @@ const getDefaultUserData=()=>({
   theme:'default', avatar:'default', frame:'none',
   ach:{}, flags:{},
   dailyDone:null,
+  dailyHideUntil:0,
   daily:{last:null,count:0,days:[]},
   settings:{sound:true,dark:false,diff:'easy',time:20,vibe:true}
 });
@@ -299,6 +294,7 @@ function loadUserData(uid){
     for(const k of['history','tx','themes','avatars','frames'])if(!Array.isArray(out[k]))out[k]=d[k];
     for(const k of['coins','earned','spent','masterCoin','games','correct','wrong','totalScore','best','maxStreak'])if(!Number.isFinite(out[k]))out[k]=0;
     if(!Number.isSafeInteger(out.masterCoin)||out.masterCoin<0)out.masterCoin=0;
+    if(!Number.isFinite(out.dailyHideUntil)||out.dailyHideUntil<0)out.dailyHideUntil=0;
     if(!Array.isArray(out.daily.days))out.daily.days=[];
     out.id=uid;
     return out;
@@ -346,7 +342,7 @@ const ACH=[
 {id:'coll',n:'Coin Collector',d:'Earn 1,000 total coins.',ok:s=>s.earned>=1000},
 {id:'gal',n:'Galaxy Player',d:'Unlock the Galaxy Theme.',ok:s=>s.themes.includes('galaxy')}];
 /* ===== State ===== */
-let S=null,G=null,view='login',lastView='',busy=false,pending=false,loginFlow=false,email=null,shopTab='themes',cfg={cat:'add',diff:'easy',n:10},ac=null,againBusy=false;
+let S=null,G=null,view='login',lastView='',busy=false,pending=false,loginFlow=false,email=null,shopTab='themes',cfg={cat:'add',diff:'easy',n:10},ac=null,againBusy=false,dailyTid=null;
 const defaults=getDefaultUserData;
 const save=()=>{if(S&&S.id)saveUserData(S.id,S)};
 function loadUser(u){
@@ -358,6 +354,17 @@ function loadUser(u){
   S=data;email=S.email;applyTheme();saveUserData(u.uid,S);
 }
 function applyTheme(){document.body.dataset.theme=S?S.theme:'default';document.body.dataset.dark=S?String(S.settings.dark):'false'}
+/* ===== Daily Challenge 24-hour hide (timestamp based, independent of completion/rewards) ===== */
+/* S.dailyHideUntil = dailyStartTime + 24h (ms since epoch). Hidden while now < dailyHideUntil.
+   An impossible value (more than 24h ahead, e.g. after a clock change) is treated as expired so the card can never get stuck. */
+function dailyHidden(){if(!S)return false;const u=S.dailyHideUntil,n=Date.now();return Number.isFinite(u)&&u>n&&u-n<=DAILY_HIDE_MS}
+function startDaily(){if(dailyHidden()){render();return}
+  const startTime=Date.now();S.dailyHideUntil=startTime+DAILY_HIDE_MS;save();startGame(true)}
+/* Re-render Home automatically when the hide period ends */
+function scheduleDailyRefresh(){if(dailyTid){clearTimeout(dailyTid);dailyTid=null}
+  if(view!=='home'||!dailyHidden())return;
+  const wait=Math.min(Math.max(S.dailyHideUntil-Date.now(),0)+250,2147483647);
+  dailyTid=setTimeout(()=>{dailyTid=null;if(view==='home'&&S)render()},wait)}
 /* ===== Toast / Modal / FX ===== */
 const T=(m,k='')=>{const e=document.createElement('div');e.className='tt '+k;e.textContent=m;$('#toast').appendChild(e);setTimeout(()=>e.remove(),2600)};
 const M={sticky:false,show(h,sticky){M.sticky=!!sticky;$('#modal').innerHTML=`<div class="mbox">${tb(h)}</div>`;$('#modal').classList.add('show')},hide(){$('#modal').classList.remove('show')}};
@@ -455,79 +462,6 @@ set('#gscore',e=>e.textContent=g.score);set('#gstreak',e=>e.textContent=g.streak
 set('#gq',e=>{e.textContent=q.q+' = ?';if(g.shown!==g.i){e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}});g.shown=g.i;
 set('#ghint',e=>{e.innerHTML=g.hint?ic('bulb',16)+' '+esc(g.hint):'';e.hidden=!g.hint});
 set('#gopts',e=>e.innerHTML=tb(optsH(g,q)));updTimer();hud()}
-/* ===== Ad Manager =====
-   Isolated from game/auth logic. Every ad unit runs in its OWN sandboxed iframe (srcdoc), so:
-   - each unit gets its own `atOptions` (no global-variable clashes between units)
-   - no document.write/script side effects touch the app DOM
-   - ad code has an opaque origin: it cannot read Firebase auth state or LocalStorage
-   Slots are plain placeholders (<div class="adslot" data-ad="banner|rect|native|side">) emitted by the views
-   and filled by AD.scan() after every render(). Games views never contain slots. */
-const AD=(()=>{
-const ENABLED=true;
-const LINK='https://asiafilm.org/4/2abc7b2ec95a9ca0c01166e802475300';
-const GLOBALS=['https://abscloud.org/1/a91e6c0c8cba33df5f17687d698478c3','https://bauval.org/14/c98a4f60c62a52e5c62b258851cabe74'];
-const NATIVE={id:'container-b1b661b047c33300faffa5a33ac00f88',src:'https://bauval.org/21/b1b661b047c33300faffa5a33ac00f88'};
-const U={'468x60':{w:468,h:60,k:'76d79a30c5d6faf0b8fc24ab780a8c21'},'300x250':{w:300,h:250,k:'ebad82b4769ab1073640b182e76f329c'},
-'160x300':{w:160,h:300,k:'84f01e30e7d97993c8bb56b13a7985b4'},'160x600':{w:160,h:600,k:'14e1567f5dab44f8151736ada9df9e6c'},
-'320x50':{w:320,h:50,k:'86504a657ce3589ab2c9ed1aec4d7f40'},'728x90':{w:728,h:90,k:'6c8f89e61f74d61127475459aa3e2afd'}};
-const SANDBOX='allow-scripts allow-popups allow-popups-to-escape-sandbox';
-const THROTTLE=30000,last={};let io=null,gDone=false;
-const unitDoc=u=>`<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body><script>atOptions={'key':'${u.k}','format':'iframe','height':${u.h},'width':${u.w},'params':{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/${u.k}"><\/script></body></html>`;
-const nativeDoc=()=>`<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0}</style></head><body><div id="${NATIVE.id}"></div><script async fetchpriority="high" data-cfasync="false" src="${NATIVE.src}"><\/script><script>(function(){function p(){try{parent.postMessage({mmAdH:document.body.scrollHeight},'*')}catch(e){}}if(window.ResizeObserver)new ResizeObserver(p).observe(document.body);window.addEventListener('load',p);setInterval(p,1500)})();<\/script></body></html>`;
-/* Global scripts: loaded ONCE, only after the first view that contains an ad slot (never on login/game). */
-function globals(){if(gDone)return;gDone=true;GLOBALS.forEach(src=>{try{const s=document.createElement('script');s.src=src;s.async=true;s.setAttribute('data-cfasync','false');s.onerror=()=>console.warn('[Ads] script failed to load',src);document.body.appendChild(s)}catch(e){console.warn('[Ads] globals',e&&e.message)}})}
-function pick(kind,w){
-  const list=kind==='side'?[$('#view').clientHeight>=720?'160x600':'160x300']:kind==='rect'?['300x250']:['728x90','468x60','320x50'];
-  for(const k of list)if(w>=U[k].w)return[U[k],1];
-  const u=U[list[list.length-1]],s=w/u.w;return s>=.8?[u,s]:null}
-function mkFrame(doc){const f=document.createElement('iframe');f.title='Advertisement';f.setAttribute('scrolling','no');f.setAttribute('sandbox',SANDBOX);f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');f.srcdoc=doc;return f}
-function fill(h){
-  if(!h.isConnected||h.dataset.state)return;
-  const kind=h.dataset.ad,key=view+':'+kind;
-  if(Date.now()-(last[key]||0)<THROTTLE){h.dataset.state='idle';h.hidden=true;return} /* avoid rapid ad refresh on re-renders */
-  try{
-    if(kind==='native'){
-      const f=mkFrame(nativeDoc());f.style.cssText='width:100%;height:0;border:0';h.appendChild(f);
-    }else{
-      const r=pick(kind,kind==='side'?160:h.clientWidth);
-      if(!r){h.hidden=true;h.dataset.state='none';return}
-      const[u,sc]=r,box=document.createElement('div');
-      box.className='adbox';box.dataset.w=u.w;box.dataset.h=u.h;box.style.cssText=`width:${Math.round(u.w*sc)}px;height:${Math.round(u.h*sc)}px`;
-      const f=mkFrame(unitDoc(u));f.style.cssText=`width:${u.w}px;height:${u.h}px;transform:scale(${sc});transform-origin:0 0`;
-      box.appendChild(f);h.appendChild(box);
-    }
-    h.dataset.state='loaded';last[key]=Date.now();
-  }catch(e){console.warn('[Ads] fill failed',e&&e.message);h.hidden=true;h.dataset.state='error'}
-}
-/* Sidebar: only when the free margin beside the centred page is wide enough (very wide desktops) */
-function side(h){
-  const v=$('#view'),p=h.parentElement;if(!v||!p)return;
-  const ok=innerWidth>=1280&&(v.clientWidth-p.offsetWidth)/2>=190;
-  h.classList.toggle('on',ok);if(ok)fill(h)}
-function scan(){
-  if(io){io.disconnect();io=null}
-  if(!ENABLED)return;
-  const hosts=[...document.querySelectorAll('#view .adslot')];
-  if(!hosts.length)return;
-  globals();
-  if('IntersectionObserver' in window)io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);fill(e.target)}}),{rootMargin:'200px'});
-  hosts.forEach(h=>{if(h.dataset.ad==='side')side(h);else if(io)io.observe(h);else fill(h)})}
-function refit(){
-  document.querySelectorAll('#view .adslot').forEach(h=>{
-    if(h.dataset.ad==='side'){side(h);return}
-    const b=h.querySelector('.adbox');if(!b)return;
-    const w=+b.dataset.w,hh=+b.dataset.h,sc=Math.max(.5,Math.min(1,h.clientWidth/w)),f=b.firstChild;
-    b.style.width=Math.round(w*sc)+'px';b.style.height=Math.round(hh*sc)+'px';if(f)f.style.transform=`scale(${sc})`})}
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{try{refit()}catch(e){}},200)});
-/* Native/container banner reports its content height so empty slots take no space */
-addEventListener('message',e=>{
-  const d=e.data;if(!d||typeof d.mmAdH!=='number')return;
-  const f=[...document.querySelectorAll('#view .adslot[data-ad=native] iframe')].find(x=>x.contentWindow===e.source);if(!f)return;
-  const h=Math.max(0,Math.min(400,Math.ceil(d.mmAdH)));f.style.height=h+'px';f.parentElement.classList.toggle('pend',h<20)});
-const slot=k=>ENABLED?`<div class="adslot${k==='native'?' pend':''}" data-ad="${k}" role="complementary" aria-label="Advertisement"></div>`:'';
-const link=()=>ENABLED?`<a class="card adlink" href="${LINK}" target="_blank" rel="sponsored noopener noreferrer"><small>Sponsored</small><b>Visit our sponsor</b></a>`:'';
-return{scan,slot,link}})();
-const adSlot=AD.slot,adLink=AD.link;
 /* ===== Views ===== */
 const avatarH=(id,fr,sz)=>{const a=AVATARS[id]||AVATARS.default;return`<div class="av" style="width:${sz}px;height:${sz}px;background:${(FRAMES[fr]||FRAMES.none).b}"><div style="background:linear-gradient(135deg,${a.g[0]},${a.g[1]})"><svg width="${sz*.55}" height="${sz*.55}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${a.s}</svg></div></div>`};
 const stat=(l,v)=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`;
@@ -559,21 +493,18 @@ signup:()=>`<div class="auth page">${logo()}<h1>Create account</h1><p class="t2"
 forgot:()=>`<div class="auth page">${logo()}<h1>Reset password</h1><p class="t2">Enter your email and we'll send you a password reset link.</p><div id="err" class="err"></div>
 <label>Email</label><input id="em" type="email" autocomplete="email" placeholder="you@example.com">
 <button class="btn" data-a="forgot">Send Reset Link</button><p class="c t2" style="margin-top:14px"><a data-a="go" data-v="login">Back to Login</a></p></div>`,
-home(){const td=ymd(new Date()),done=S.dailyDone===td,rec=S.history.slice(0,3),sy={add:['+','#7562E8'],sub:['−','#6B8DFF'],mul:['×','#36B889'],div:['÷','#F4BE52']};
-const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(`<div><i class="${S.daily.days.includes(ymd(d))?'on':''}"></i>${d.toLocaleDateString([],{weekday:'narrow'})}</div>`)}
-return`<div class="page home">${adSlot('side')}<section class="s-top"><div class="top"><div class="grow"><div class="t2">Hello, Player!</div><h2>${esc(S.username)}</h2></div><div data-a="go" data-v="profile" style="cursor:pointer">${avatarH(S.avatar,S.frame,48)}</div></div></section>
+home(){const td=ymd(new Date()),done=S.dailyDone===td,hideDaily=dailyHidden(),rec=S.history.slice(0,3),sy={add:['+','#7562E8'],sub:['−','#6B8DFF'],mul:['×','#36B889'],div:['÷','#F4BE52']};
+const daily=hideDaily?'':`<section class="s-daily"><div class="card"><div class="row sp"><div><b>Daily Challenge</b><div class="t2">Mixed Math · Medium · 10 questions</div><div style="margin-top:6px" class="row">${coinI(16)}<b>+50</b> <span class="t2">${done?'Completed today — replay for fun':'reward coins'}</span></div></div><button class="btn sm" data-a="daily">Play</button></div></div></section>`;
+return`<div class="page home${hideDaily?' nodaily':''}"><section class="s-top"><div class="top"><div class="grow"><div class="t2">Hello, Player!</div><h2>${esc(S.username)}</h2></div><div data-a="go" data-v="profile" style="cursor:pointer">${avatarH(S.avatar,S.frame,48)}</div></div></section>
 <section class="s-hero"><div class="hero"><div class="row sp"><div><div style="opacity:.85;font-size:13px">Coin balance</div><div class="row" style="font-size:30px;font-weight:800">${coinI(30)}<span class="cbal">${S.coins.toLocaleString()}</span></div><div style="opacity:.85;font-size:12px">${S.earned.toLocaleString()} earned in total</div></div><button class="btn sm" style="background:rgba(255,255,255,.25)" data-a="go" data-v="shop">Coin Shop</button></div></div></section>
-<section class="s-daily"><div class="card"><div class="row sp"><div><b>Daily Challenge</b><div class="t2">Mixed Math · Medium · 10 questions</div><div style="margin-top:6px" class="row">${coinI(16)}<b>+50</b> <span class="t2">${done?'Completed today — replay for fun':'reward coins'}</span></div></div><button class="btn sm" data-a="daily">Play</button></div></div></section>
+${daily}
 <section class="s-modes"><h3>Quick modes</h3><div class="modes">${Object.keys(sy).map(k=>`<button class="mode" data-a="quick" data-c="${k}"><span class="sym" style="background:${sy[k][1]}">${sy[k][0]}</span>${CATN[k]}</button>`).join('')}</div></section>
-<section class="s-ad">${adSlot('banner')}</section>
 <section class="s-stats"><h3>Statistics</h3><div class="grid2">${stat('Games played',S.games)}${stat('Correct answers',S.correct)}${stat('Best score',S.best)}${stat('Daily streak',curStreak())}</div></section>
-<section class="s-week"><h3>This week</h3><div class="card"><div class="wk">${days.join('')}</div></div></section>
-<section class="s-recent"><div class="row sp"><h3 style="margin:8px 0">Recent activity</h3><a data-a="go" data-v="history">See all</a></div><div class="card list">${rec.length?rec.map(histRow).join(''):'<div class="empty">No games yet. Pick a mode to play your first game.</div>'}</div></section>
-<section class="s-ad2">${adSlot('native')}</section></div>`},
+<section class="s-recent"><div class="row sp"><h3 style="margin:8px 0">Recent activity</h3><a data-a="go" data-v="history">See all</a></div><div class="card list">${rec.length?rec.map(histRow).join(''):'<div class="empty">No games yet. Pick a mode to play your first game.</div>'}</div></section></div>`},
 challenge:()=>{const chip=(k,v,l)=>`<button class="chip ${cfg[k]===v?'on':''}" data-a="cfg" data-k="${k}" data-v="${v}">${l}</button>`;
 return`<div class="page"><h1>Challenge</h1><p class="t2">Choose your setup, then start.</p><h3>Category</h3><div class="chips">${Object.keys(CATN).map(k=>chip('cat',k,CATN[k])).join('')}</div>
 <h3>Difficulty</h3><div class="chips">${Object.keys(DIFFN).map(k=>chip('diff',k,DIFFN[k])).join('')}</div><h3>Questions</h3><div class="chips">${[10,20,30].map(n=>chip('n',n,n)).join('')}</div>
-<div class="card" style="margin-top:14px"><div class="t2">${S.settings.time}s per question · 8 lives · Earn 5 coins per correct answer, 20 for completing, 100 for a perfect game.</div></div><button class="btn" data-a="start">Start Game</button>${adSlot('banner')}</div>`},
+<div class="card" style="margin-top:14px"><div class="t2">${S.settings.time}s per question · 8 lives · Earn 5 coins per correct answer, 20 for completing, 100 for a perfect game.</div></div><button class="btn" data-a="start">Start Game</button></div>`},
 game(){const g=G,q=g.qs[g.i],pct=(g.i+(g.locked?1:0))/g.n*100;
 return`<div class="page"><div class="gtop"><button class="ib" data-a="exit" aria-label="Exit">${ic('back')}</button><div class="qn" id="gqn">Question ${g.i+1}/${g.n}</div><div class="tmr">${ic('clock',17)}<b id="tm">${Math.max(0,g.t)}s</b></div></div>
 <div class="bar"><i id="gprog" style="width:${pct}%"></i></div><div class="gstat"><span>Score <b id="gscore">${g.score}</b></span><span style="font-size:15px;line-height:1">🔥</span><span><b id="gstreak">${g.streak}</b></span><span id="ghearts">${heartsH(g)}</span><span>${coinI(14)}<b class="cbal">${S.coins}</b></span></div>
@@ -583,19 +514,18 @@ return`<div class="page"><div class="gtop"><button class="ib" data-a="exit" aria
 result(){const g=G,r=g.res;return`<div class="page c"><div class="logo tro" style="background:${r.perfect?'var(--gold)':''}">${ic('trophy',40)}</div><h1>${r.completed?'Game Completed':'Game Over'}</h1><p class="t2">${r.perfect?'Perfect game! Incredible.':r.isBest?'New best score!':CATN[g.cat]+' · '+DIFFN[g.diff]}</p>
 <div class="hero" style="margin-top:14px"><div style="opacity:.85">Final score</div><div style="font-size:44px;font-weight:800">${g.score}</div></div>
 <div class="grid2" style="text-align:left">${stat('Correct',g.ok)}${stat('Wrong',g.bad)}${stat('Skipped',g.skip)}${stat('Accuracy',r.acc+'%')}${stat('Coins earned','+'+g.coins)}${stat('Best score',S.best)}${stat('Duration',r.dur+'s')}${stat('Questions',g.n)}</div>
-<button class="btn" data-a="again">Play Again</button><button class="btn ghost" data-a="go" data-v="home">Return Home</button><button class="btn ghost" data-a="go" data-v="profile">View Statistics</button>${adSlot('rect')}${adLink()}</div>`},
+<button class="btn" data-a="again">Play Again</button><button class="btn ghost" data-a="go" data-v="home">Return Home</button><button class="btn ghost" data-a="go" data-v="profile">View Statistics</button></div>`},
 shop(){const tabs=[['boosters','Game Boosters'],['themes','Themes'],['avatars','Avatars'],['frames','Profile Decorations']];let body='';
 if(shopTab==='boosters')body=[['hint','Hint','Shows a helpful clue for the current question.'],['skip','Skip Question','Skip a question without losing a life.'],['time','Extra Time','Adds 10 seconds. Once per question.'],['revive','Revive','Continue after running out of lives. Once per game.']].map(b=>`<div class="card row"><div class="sym" style="background:var(--p)">${ic('bulb',20)}</div><div class="grow"><b>${b[1]}</b><div class="t2">${b[2]}</div></div><div class="row" style="gap:4px">${coinI(16)}<b>${COST[b[0]]}</b></div></div>`).join('')+'<p class="t2 c" style="grid-column:1/-1">Boosters are paid for when you use them during a game.</p>';
 else body=Object.keys(CAT[shopTab]).map(id=>{const it=CAT[shopTab][id],has=S[OWN[shopTab]].includes(id),eq=S[KEY[shopTab]]===id;
 const pv=shopTab==='themes'?`<div class="pre" style="background:linear-gradient(135deg,${it.g[0]},${it.g[1]})"></div>`:shopTab==='avatars'?avatarH(id,'none',48):avatarH(S.avatar,id,48);
 return`<div class="card row">${pv}<div class="grow"><b>${it.n}</b><div class="t2">${it.c?it.c.toLocaleString()+' coins':'Free'}</div></div>${eq?'<button class="btn sm" disabled>Equipped</button>':has?`<button class="btn sm ghost" data-a="equip" data-k="${shopTab}" data-id="${id}">Equip</button>`:`<button class="btn sm" data-a="buy" data-k="${shopTab}" data-id="${id}">Buy</button>`}</div>`}).join('');
-return`<div class="page">${adSlot('side')}<div class="row sp"><h1>Coin Shop</h1>${coinPill()}</div><div class="tabs">${tabs.map(t=>`<button class="chip ${shopTab===t[0]?'on':''}" data-a="tab" data-v="${t[0]}">${t[1]}</button>`).join('')}</div><div class="shopg">${body}</div>${adSlot('banner')}${adLink()}</div>`},
+return`<div class="page"><div class="row sp"><h1>Coin Shop</h1>${coinPill()}</div><div class="tabs">${tabs.map(t=>`<button class="chip ${shopTab===t[0]?'on':''}" data-a="tab" data-v="${t[0]}">${t[1]}</button>`).join('')}</div><div class="shopg">${body}</div></div>`},
 profile(){const l=(a,v,i,t)=>`<div class="it" data-a="${a}" data-v="${v||''}" style="cursor:pointer"><span style="color:var(--p)">${ic(i)}</span><div class="grow"><b>${t}</b></div><span class="t2">›</span></div>`;
 const mc=getMasterCoin(S.id);
 return`<div class="page"><div class="c" style="margin-top:6px"><div style="display:inline-block">${avatarH(S.avatar,S.frame,92)}</div><h1 style="margin-bottom:0">${esc(S.username)}</h1><div class="t2">${esc(S.email)}</div></div>
 <h3>Statistics</h3><div class="grid2">${stat('Total games',S.games)}${stat('Total score',S.totalScore)}${stat('Correct answers',S.correct)}${stat('Accuracy',accP()+'%')}${stat('Best score',S.best)}${stat('Daily streak',curStreak())}${stat('Highest answer streak',S.maxStreak)}</div>
 <h3>Coins</h3><div class="grid2">${stat('Balance',S.coins.toLocaleString())}${stat('Total earned',S.earned.toLocaleString())}${stat('Total spent',S.spent.toLocaleString())}<div class="stat"><b id="mc-value">${mc.toLocaleString()}</b><span class="row" style="gap:5px"><span style="font-size:14px;line-height:1">👑</span>Master Coin</span></div></div>
-${adSlot('rect')}
 <div class="card list" style="margin-top:14px">${l('tab2','avatars','user','Change Avatar')}${l('tab2','themes','moon','Change Theme')}${l('go','coins','clock','Coin History')}${l('go','history','list','Game History')}${l('go','ach','trophy','Achievements')}${l('go','settings','gear','Settings')}${l('logout','','out','Logout')}</div></div>`},
 history:()=>`<div class="page">${back('Game History')}<div class="card list">${S.history.length?S.history.map(histRow).join(''):'<div class="empty">No games played yet. Your results will appear here.</div>'}</div></div>`,
 coins:()=>`<div class="page">${back('Coin History')}<div class="card list">${S.tx.length?S.tx.map(t=>`<div class="it"><div class="grow"><b>${esc(t.t)}</b><div class="t2" style="font-size:12px">${esc(t.type)} · ${fmt(t.d)}</div></div><span class="${t.n>0?'pos':'neg'}">${t.n>0?'+':'−'}${Math.abs(t.n)} Coins</span></div>`).join(''):'<div class="empty">No coin activity yet.</div>'}</div></div>`,
@@ -623,7 +553,7 @@ function render(){const v=$('#view'),same=view===lastView,st=v.scrollTop;v.class
 if(!nav.children.length)nav.innerHTML=tb([['home','Home','home'],['challenge','Challenge','play'],['shop','Shop','shop'],['profile','Profile','user']].map(n=>`<button data-a="go" data-v="${n[0]}">${ic(n[2],22)}${n[1]}</button>`).join(''));
 navSync();
 if(view==='profile')updateMasterCoinUI();
-try{AD.scan()}catch(e){console.warn('[Ads] scan failed',e&&e.message)}}
+scheduleDailyRefresh()}
 function go(v){if(v!=='game'&&v!=='result'){stopT();G=null}view=v;render();$('#view').scrollTop=0}
 /* ===== Actions ===== */
 const val=id=>($('#'+id)||{value:''}).value.trim();
@@ -651,7 +581,7 @@ forgot(){const em=val('em');if(!em)return authErr('Enter your email address.');i
 authRun('forgot',['Send Reset Link','Sending…'],async()=>{await sendPasswordResetEmail(auth,em);authOk('Password reset email sent. Check your inbox (and spam folder).')})},
 logout(){M.hide();signOut(auth).catch(()=>T('Could not log out. Please try again.','bad'))},
 quick(d){cfg.cat=d.c;cfg.diff=S.settings.diff;go('challenge')},
-cfg(d){cfg[d.k]=d.k==='n'?+d.v:d.v;render()},start:()=>startGame(false),daily:()=>startGame(true),
+cfg(d){cfg[d.k]=d.k==='n'?+d.v:d.v;render()},start:()=>startGame(false),daily:()=>startDaily(),
 again:()=>{const dl=G&&G.daily;requestBackendAndRestart(dl)},
 ans:d=>answer(+d.i),
 hint(){const g=G;if(!g||g.locked||g.hint)return;if(!Coins.spend(COST.hint,'Hint Purchased'))return noCoins();g.hint=g.qs[g.i].h;paintGame()},
@@ -668,16 +598,48 @@ tog(d){S.settings[d.k]=!S.settings[d.k];save();render()},
 set(d){const v=d.v==='true'?true:d.v==='false'?false:isNaN(+d.v)?d.v:+d.v;S.settings[d.k]=v;save();applyTheme();render()},
 info(d){const i=INFO[d.v];M.show(`<h2>${i[0]}</h2><p>${i[1]}</p><button class="btn" data-a="mhide">Close</button>`)},
 resetq:()=>confirmM('Reset all game data?','This erases coins, stats, history, purchases and achievements for this account. Your login stays. This cannot be undone.','resetok'),
-resetok(){if(!S||!S.id)return;const f=getDefaultUserData();f.id=S.id;f.username=S.username;f.email=S.email;S=f;save();applyTheme();M.hide();Coins.add(100,'Welcome Bonus','bonus');T('Game data reset','good');go('home')}};
+resetok(){if(!S||!S.id)return;const keepHide=S.dailyHideUntil;const f=getDefaultUserData();f.id=S.id;f.username=S.username;f.email=S.email;f.dailyHideUntil=keepHide;S=f;save();applyTheme();M.hide();Coins.add(100,'Welcome Bonus','bonus');T('Game data reset','good');go('home')}};
 document.addEventListener('submit',e=>e.preventDefault());
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&act[t.dataset.a])act[t.dataset.a](t.dataset.a==='showpw'||t.dataset.a==='showpw2'?t:t.dataset,e)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){const b=document.querySelector('.auth .btn')||document.querySelector('#modal .btn.sm:last-child');if(b)b.click()}});
+/* Timers can be throttled while a tab sleeps: re-check the Daily Challenge when the tab becomes visible again */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S&&view==='home')render()});
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&!M.sticky)M.hide()});
 /* ===== Boot ===== */
 onAuthStateChanged(auth,u=>{
 if(u){const same=S&&S.id===u.uid;if(!same)loadUser(u);
 if(loginFlow){loginFlow=false;enterApp('Welcome, '+S.username+'!')}else if(!same){busy=false;view='home';render()}}
 else{S=null;email=null;loginFlow=false;busy=false;applyTheme();M.hide();go('login')}});
+})();
+</script>
+<script>
+/* ===== Responsive banner ads: exactly one configuration is loaded for the active device class ===== */
+(function(){'use strict';
+var ADS={
+  mobile:{key:'86504a657ce3589ab2c9ed1aec4d7f40',width:320,height:50,src:'https://bauval.org/22/86504a657ce3589ab2c9ed1aec4d7f40'},
+  tablet:{key:'76d79a30c5d6faf0b8fc24ab780a8c21',width:468,height:60,src:'https://bauval.org/22/76d79a30c5d6faf0b8fc24ab780a8c21'},
+  desktop:{key:'6c8f89e61f74d61127475459aa3e2afd',width:728,height:90,src:'https://bauval.org/22/6c8f89e61f74d61127475459aa3e2afd'}
+};
+var bar=document.getElementById('adbar'),slot=document.getElementById('adslot');
+if(!bar||!slot||!window.matchMedia)return;
+var mqT=window.matchMedia('(min-width:600px)'),mqD=window.matchMedia('(min-width:1024px)');
+var current=null,timer=null,seq=0;
+function category(){return mqD.matches?'desktop':mqT.matches?'tablet':'mobile'}
+function load(cat){
+  if(cat===current)return;               /* same class: never reload (navigation, re-render, resize within a class) */
+  current=cat;var my=++seq,cfg=ADS[cat];
+  slot.textContent='';                   /* drop the previous class's ad before loading the new one */
+  bar.dataset.cat=cat;bar.hidden=false;
+  window.atOptions={key:cfg.key,format:'iframe',height:cfg.height,width:cfg.width,params:{}};
+  var sc=document.createElement('script');
+  sc.async=true;sc.src=cfg.src;
+  sc.onerror=function(){if(my===seq){bar.hidden=true;current=null}};  /* ad unavailable: collapse, retry on next class change */
+  slot.appendChild(sc);                  /* appended inside the slot so the ad renders in place */
+}
+function check(){clearTimeout(timer);timer=setTimeout(function(){load(category())},250)}
+[mqT,mqD].forEach(function(m){if(m.addEventListener)m.addEventListener('change',check);else if(m.addListener)m.addListener(check)});
+window.addEventListener('orientationchange',check);
+load(category());
 })();
 </script>
 </body>
